@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Eczane.Mobile.Views.SuppliersPage"
+             BackgroundColor="#F1F5F9" 
+             Title="Tedarikçi Yönetimi">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="25,25,25,10" Spacing="5">
+            <Label Text="Ecza Dağıtım Ağınız" FontSize="26" FontAttributes="Bold" TextColor="#0F172A"/>
+            <Label Text="Anlaşmalı olduğunuz depoların detaylı iletişim kartları." FontSize="14" TextColor="#64748B"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="SuppliersList" Margin="15,10" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 16" 
+                            StrokeThickness="0" 
+                            BackgroundColor="White" 
+                            Padding="0" 
+                            Margin="0,10">
+                        <Border.Shadow>
+                            <Shadow Brush="#000" Offset="0,6" Radius="15" Opacity="0.08" />
+                        </Border.Shadow>
+
+                        <Grid ColumnDefinitions="8, *">
+                            <BoxView Grid.Column="0" Color="#2563EB" VerticalOptions="Fill" HorizontalOptions="Fill"/>
+
+                            <VerticalStackLayout Grid.Column="1" Padding="20" Spacing="15">
+
+                                <Grid ColumnDefinitions="Auto, *, Auto">
+                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 10" WidthRequest="45" HeightRequest="45" BackgroundColor="#DBEAFE" StrokeThickness="0">
+                                        <Label Text="🏪" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="12,0">
+                                        <Label Text="{Binding FirmaAdi}" FontAttributes="Bold" TextColor="#1E293B" FontSize="18" LineHeight="1.1"/>
+                                        <Label Text="Resmi İş Ortağı" FontSize="12" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+
+                                   
+                                </Grid>
+
+                                <BoxView Color="#F1F5F9" HeightRequest="1" HorizontalOptions="Fill"/>
+
+                                <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Center">
+
+                                    <Border StrokeShape="RoundRectangle 10" BackgroundColor="#F8FAFC" StrokeThickness="1" Stroke="#E2E8F0" Padding="12,8" Margin="0,0,10,10">
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="👤" VerticalOptions="Center"/>
+                                            <Label Text="{Binding YetkiliKisi}" TextColor="#334155" FontAttributes="Bold" FontSize="13" VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <Border StrokeShape="RoundRectangle 10" BackgroundColor="#F8FAFC" StrokeThickness="1" Stroke="#E2E8F0" Padding="12,8" Margin="0,0,10,10">
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="📞" VerticalOptions="Center"/>
+                                            <Label Text="{Binding Telefon}" TextColor="#2563EB" FontAttributes="Bold" FontSize="13" VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <Border StrokeShape="RoundRectangle 10" BackgroundColor="#F8FAFC" StrokeThickness="1" Stroke="#E2E8F0" Padding="12,8" Margin="0,0,0,10">
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="📍" VerticalOptions="Center"/>
+                                            <Label Text="{Binding Adres}" TextColor="#475569" FontSize="13" VerticalOptions="Center" LineBreakMode="TailTruncation" MaxLines="1"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

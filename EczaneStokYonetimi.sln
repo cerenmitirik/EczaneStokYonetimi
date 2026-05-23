@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37216.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Eczane.API", "Eczane.API\Eczane.API.csproj", "{02949461-527E-4028-AC21-E1530B5D6B47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Eczane.Mobile", "Eczane.Mobile\Eczane.Mobile.csproj", "{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Debug|x64.Build.0 = Debug|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Release|x64.ActiveCfg = Release|Any CPU
+		{02949461-527E-4028-AC21-E1530B5D6B47}.Release|x64.Build.0 = Release|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|x64.ActiveCfg = Debug|x64
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|x64.Build.0 = Debug|x64
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Debug|x64.Deploy.0 = Debug|x64
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Release|x64.ActiveCfg = Release|x64
+		{F6A1C6A0-E6B7-70E6-1320-478FDE4840E5}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C9E844D5-076E-4D11-8773-6255737E2E59}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Eczane.Mobile.Views.NewSalePage"
+             BackgroundColor="#F8FAFC"
+             Title="Yeni Satış İşlemi">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <VerticalStackLayout Spacing="5" Margin="0,0,0,5">
+                <Label Text="Hızlı Satış Paneli" FontSize="24" FontAttributes="Bold" TextColor="#1E293B"/>
+                <Label Text="İlaç adını aratıp seçtikten sonra satış adet miktarını giriniz." FontSize="13" TextColor="#64748B"/>
+            </VerticalStackLayout>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="5,2">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.03" />
+                </Border.Shadow>
+                <SearchBar x:Name="SaleMedicineSearchBar" 
+                           Placeholder="İlaç adı veya barkod ara..." 
+                           TextColor="#1E293B"
+                           PlaceholderColor="#94A3B8"
+                           BackgroundColor="Transparent"
+                           CancelButtonColor="#2563EB"
+                           TextChanged="OnSearchTextChanged"/>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="15,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.03" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Aranan/Seçilen İlaç" FontAttributes="Bold" TextColor="#475569" FontSize="13"/>
+                    <Picker x:Name="MedicinePicker" 
+                            Title="Listeden İlaç Seçiniz" 
+                            ItemDisplayBinding="{Binding Ad}" 
+                            TextColor="#1E293B" 
+                            BackgroundColor="Transparent"
+                            SelectedIndexChanged="OnMedicineSelected"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#F1F5F9" Padding="15,10">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="Kullanılabilir Stok" FontSize="11" TextColor="#64748B" HorizontalOptions="Center"/>
+                        <Label x:Name="CurrentStockLabel" Text="-- adet" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#F1F5F9" Padding="15,10">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="Birim Fiyat" FontSize="11" TextColor="#64748B" HorizontalOptions="Center"/>
+                        <Label x:Name="UnitPriceLabel" Text="₺0,00" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="15,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.03" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Satış Adedi" FontAttributes="Bold" TextColor="#475569" FontSize="13"/>
+                    <Entry x:Name="QuantityEntry" 
+                           Placeholder="Örn: 1" 
+                           Keyboard="Numeric" 
+                           TextColor="#1E293B" 
+                           BackgroundColor="Transparent"
+                           TextChanged="OnQuantityTextChanged"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#EFF6FF" Padding="20,15">
+                <Grid ColumnDefinitions="*, Auto">
+                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                        <Label Text="Toplam Tahsilat" FontAttributes="Bold" TextColor="#1E40AF" FontSize="14"/>
+                        <Label Text="KDV ve tüm vergiler dahildir." FontSize="11" TextColor="#64748B"/>
+                    </VerticalStackLayout>
+                    <Label x:Name="TotalPriceLabel" Grid.Column="1" Text="₺0,00" FontAttributes="Bold" TextColor="#2563EB" FontSize="24" VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+
+            <Button x:Name="SubmitSaleButton"
+                    Text="🛒 Satışı Gerçekleştir"
+                    Clicked="OnSubmitSaleClicked"
+                    HeightRequest="55"
+                    BackgroundColor="#10B981" 
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    Margin="0,5,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

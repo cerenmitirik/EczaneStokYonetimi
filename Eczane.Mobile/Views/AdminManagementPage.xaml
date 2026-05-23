@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Eczane.Mobile.Views.AdminManagementPage"
+             Title="PharmaStock Yönetim Paneli"
+             BackgroundColor="#F0F2F5">
+
+    <!-- Ana Izgara: Sayfayı tek parça tutar -->
+    <Grid ColumnDefinitions="1.2*, 1*" Padding="15" ColumnSpacing="15">
+
+        <!-- SOL SÜTUN: BEKLEYEN HESAP ONAYLARI -->
+        <Frame Grid.Column="0" CornerRadius="12" Padding="20" BackgroundColor="White" HasShadow="True" VerticalOptions="Fill">
+            <Grid RowDefinitions="Auto, Auto, *">
+                <Label Grid.Row="0" Text="Bekleyen Hesap Onayları" FontSize="20" FontAttributes="Bold" TextColor="#2C3E50"/>
+                <BoxView Grid.Row="1" HeightRequest="1" Color="#EEEEEE" Margin="0,10" />
+
+                <CollectionView Grid.Row="2" x:Name="OnayListesi" VerticalScrollBarVisibility="Always">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,5,10" BackgroundColor="#F8F9FA">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                        <Label Text="{Binding KullaniciAdi}" FontAttributes="Bold" FontSize="16" />
+                                        <Label Text="{Binding Rol}" FontSize="13" TextColor="#7F8C8D" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Onayla" Clicked="OnOnaylaClicked" CommandParameter="{Binding .}"
+                                            BackgroundColor="#27AE60" TextColor="White" HeightRequest="40" CornerRadius="8"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Frame>
+
+        <!-- SAĞ SÜTUN: TEDARİKÇİ YÖNETİMİ -->
+        <Grid Grid.Column="1" x:Name="TedarikciPaneli" RowDefinitions="Auto, *" RowSpacing="15" IsVisible="False">
+
+            <!-- ÜST: EKLEME FORMU (Boyutu içeriğe göre otomatik ayarlanır) -->
+            <Frame Grid.Row="0" CornerRadius="12" Padding="20" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Yeni Tedarikçi Kaydı" FontSize="18" FontAttributes="Bold" TextColor="#2C3E50"/>
+                    <Entry x:Name="FirmaAdiEntry" Placeholder="Firma Adı" HeightRequest="40" />
+                    <Entry x:Name="YetkiliKisiEntry" Placeholder="Yetkili Kişi" HeightRequest="40" />
+                    <Grid ColumnDefinitions="*, *">
+                        <Entry x:Name="TelefonEntry" Grid.Column="0" Placeholder="Tel (11 Hane)" Keyboard="Telephone" MaxLength="11" HeightRequest="40" Margin="0,0,5,0"/>
+                        <Entry x:Name="AdresEntry" Grid.Column="1" Placeholder="Adres" HeightRequest="40" />
+                    </Grid>
+                    <Button Text="Kaydet" Clicked="OnTedarikciEkleClicked" BackgroundColor="#0052D4" TextColor="White" CornerRadius="8" HeightRequest="45" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ALT: LİSTE (Kalan tüm boşluğu doldurur ve içinde kayar) -->
+            <Frame Grid.Row="1" CornerRadius="12" Padding="20" BackgroundColor="White" HasShadow="True" VerticalOptions="Fill">
+                <Grid RowDefinitions="Auto, Auto, *">
+                    <Label Grid.Row="0" Text="Kayıtlı Tedarikçiler" FontSize="18" FontAttributes="Bold" TextColor="#2C3E50"/>
+                    <BoxView Grid.Row="1" HeightRequest="1" Color="#EEEEEE" Margin="0,10"/>
+
+                    <!-- VerticalOptions="Fill" ve satır tanımı sayesinde taşma yapmaz -->
+                    <CollectionView Grid.Row="2" x:Name="TedarikciListesi" VerticalScrollBarVisibility="Always">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border StrokeShape="RoundRectangle 10" Padding="12" Margin="0,0,5,10" BackgroundColor="#FDFDFD">
+                                    <VerticalStackLayout Spacing="5">
+                                        <Label Text="{Binding FirmaAdi}" FontAttributes="Bold" FontSize="15" TextColor="#0052D4"/>
+                                        <Label Text="{Binding YetkiliKisi}" FontSize="12" />
+                                        <Label Text="{Binding Telefon}" FontSize="12" />
+                                        <Label Text="{Binding Adres}" FontSize="11" TextColor="Gray" MaxLines="1" FontAttributes="Italic"/>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

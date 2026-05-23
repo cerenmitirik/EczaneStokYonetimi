@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:micro="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="Eczane.Mobile.Views.MainPage"
+             BackgroundColor="#F8FAFC"
+             Title="PharmaStock Dashboard">
+
+    <ScrollView>
+        
+            <!-- 1. ÜST BAR (Arama ve Profil) -->
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" Padding="20" RowSpacing="25">
+            <Grid Grid.Row="0" ColumnDefinitions="*, Auto" VerticalOptions="Center" Margin="0,5,0,15">
+
+                <Border Grid.Column="0" 
+            Margin="0,0,12,0" 
+            Padding="15,0" 
+            HeightRequest="50" 
+            StrokeShape="RoundRectangle 12" 
+            BackgroundColor="White" 
+            StrokeThickness="1" 
+            Stroke="#E2E8F0">
+                    <Border.Shadow>
+                        <Shadow Brush="#000" Offset="0,2" Radius="6" Opacity="0.02" />
+                    </Border.Shadow>
+
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="🔍" FontSize="18" VerticalOptions="Center" Margin="0,0,10,0" InputTransparent="True"/>
+
+                        <Entry Grid.Column="1" 
+                   x:Name="MedicineSearchBar" 
+                   Placeholder="İlaç veya Barkod Ara..." 
+                   PlaceholderColor="#94A3B8"
+                   TextColor="#1E293B"
+                   FontSize="15"
+                   VerticalOptions="Center"
+                   BackgroundColor="Transparent"
+                   TextChanged="OnSearchTextChanged"
+                   Completed="OnSearchPressed">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="Transparent" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Entry>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" 
+            StrokeShape="RoundRectangle 21" 
+            StrokeThickness="0" 
+            HeightRequest="42" 
+            WidthRequest="42" 
+            BackgroundColor="#DBEAFE" 
+            HorizontalOptions="End" 
+            VerticalOptions="Center">
+                    <Border.Shadow>
+                        <Shadow Brush="#2563EB" Offset="0,4" Radius="6" Opacity="0.12" />
+                    </Border.Shadow>
+
+                    <Label Text="👤" 
+               FontSize="18" 
+               HorizontalOptions="Center" 
+               VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProfileClicked" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Border>
+            </Grid>
+            <!-- 2. HOŞ GELDİN MESAJI -->
+            <VerticalStackLayout Grid.Row="1" Spacing="2">
+                <Label x:Name="WelcomeLabel" FontSize="26" FontAttributes="Bold" TextColor="#1E293B" />
+                <Label x:Name="PharmacyNameLabel" FontSize="15" TextColor="#64748B" CharacterSpacing="1" />
+            </VerticalStackLayout>
+
+            <!-- 3. İSTATİSTİK KARTLARI (İster 24: LINQ ile dolacak) -->
+            <Grid Grid.Row="2" ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="15" RowSpacing="15">
+                <Border Grid.Row="0" Grid.Column="0" StrokeShape="RoundRectangle 15" BackgroundColor="#EFF6FF" Padding="20">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="TOPLAM İLAÇ" FontSize="11" FontAttributes="Bold" TextColor="#1D4ED8" />
+                        <Label x:Name="TotalMedicinesLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" StrokeShape="RoundRectangle 15" BackgroundColor="#FFF1F2" Padding="20">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="KRİTİK STOK" FontSize="11" FontAttributes="Bold" TextColor="#E11D48" />
+                        <Label x:Name="CriticalStockLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" StrokeShape="RoundRectangle 15" BackgroundColor="#FFF7ED" Padding="20">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="YAKLAŞAN SKT" FontSize="11" FontAttributes="Bold" TextColor="#EA580C" />
+                        <Label x:Name="NearExpiryLabel" Text="0" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" StrokeShape="RoundRectangle 15" BackgroundColor="#F0FDF4" Padding="20">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="GÜNLÜK SATIŞ" FontSize="11" FontAttributes="Bold" TextColor="#16A34A" />
+                        <Label x:Name="DailySalesLabel" Text="₺0" FontSize="24" FontAttributes="Bold" TextColor="#1E293B" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 4. GRAFİK VE HIZLI İŞLEMLER -->
+            <Grid Grid.Row="3" ColumnDefinitions="*, 220" ColumnSpacing="20">
+                <Border Grid.Column="0" StrokeShape="RoundRectangle 20" BackgroundColor="White" Padding="20">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Haftalık Satış Trendi" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" />
+                        <micro:ChartView x:Name="SalesChartView" HeightRequest="220" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Hızlı İşlemler (İster 25: Rol Bazlı Görünürlük) -->
+                <VerticalStackLayout Grid.Column="1" Spacing="12">
+                    <Label Text="Hızlı İşlemler" FontSize="16" FontAttributes="Bold" TextColor="#1E293B" />
+
+                    <Button x:Name="AddMedicineBtn" Text="✚ İlaç Ekle" Clicked="OnAddMedicineClicked" 
+                            HeightRequest="50" BackgroundColor="#0052D4" CornerRadius="12" FontSize="12" />
+
+                    <Button x:Name="ListMedicinesBtn" Text="📋 İlaçları Listele" Clicked="OnListMedicinesClicked" 
+                            HeightRequest="50" BackgroundColor="#8B5CF6" CornerRadius="12" FontSize="12" />
+
+                    <Button x:Name="NewSaleBtn" Text="🛒 Satış Yap" Clicked="OnNewSaleClicked" 
+                            HeightRequest="50" BackgroundColor="#22C55E" CornerRadius="12" FontSize="12" />
+
+                    <Button x:Name="SuppliersBtn" Text="🚛 Tedarikçiler" Clicked="OnSuppliersClicked" 
+                            HeightRequest="50" BackgroundColor="#64748B" CornerRadius="12" FontSize="12" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- 5. KRİTİK STOK LİSTESİ (İster 15: CollectionView) -->
+            <VerticalStackLayout Grid.Row="4" Spacing="15">
+                <Label Text="Kritik Stok Uyarıları" FontSize="18" FontAttributes="Bold" TextColor="#E11D48" />
+                <CollectionView x:Name="CriticalItemsList" HeightRequest="250" EmptyView="Her şey yolunda, kritik stok yok.">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border StrokeShape="RoundRectangle 12" BackgroundColor="White" Padding="15" Margin="0,0,0,10">
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Ad}" FontAttributes="Bold" TextColor="#1E293B" />
+                                        <Label Text="{Binding Kategori}" FontSize="12" TextColor="#94A3B8" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding StokAdedi, StringFormat='Stok: {0}'}" 
+                                           TextColor="#E11D48" FontAttributes="Bold" VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

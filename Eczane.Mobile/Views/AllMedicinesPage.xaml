@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Eczane.Mobile.Views.AllMedicinesPage"
+             BackgroundColor="#F8FAFC"
+             Title="İlaç ve Stok Yönetimi">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        <Border Grid.Row="0" Margin="15,15,15,5" Padding="20,0" HeightRequest="60" StrokeShape="RoundRectangle 15" BackgroundColor="White" StrokeThickness="0">
+            <Border.Shadow>
+                <Shadow Brush="#000" Offset="0,4" Radius="12" Opacity="0.08" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *">
+                <Label Grid.Column="0" Text="🔍" FontSize="22" VerticalOptions="Center" Margin="0,0,15,0" InputTransparent="True" />
+                <Picker x:Name="FilterPicker" Grid.Column="1" Title="Filtre Seçiniz" TextColor="#1E293B" FontSize="16" VerticalOptions="Center" HorizontalOptions="Fill" BackgroundColor="Transparent" SelectedIndexChanged="OnFilterChanged">
+                    <Picker.Items>
+                        <x:String>Tüm İlaçlar</x:String>
+                        <x:String>Kritik Stoktakiler</x:String>
+                        <x:String>Yaklaşan SKT'liler</x:String>
+                        <x:String>Sadece Reçeteli İlaçlar</x:String>
+                        <x:String>Kategori: Ağrı Kesici</x:String>
+                        <x:String>Kategori: Antibiyotik</x:String>
+                        <x:String>Kategori: Vitamin</x:String>
+                        <x:String>Kategori: Diğer (Özel Girişler)</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Grid>
+        </Border>
+
+        <Label Grid.Row="1" x:Name="SearchInfoLabel" HorizontalOptions="Center" Margin="0,5,0,10" TextColor="#64748B" FontSize="13" FontAttributes="Italic" />
+
+        <CollectionView Grid.Row="2" x:Name="MedicinesList" Margin="10" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20" Padding="40">
+                    <Label Text="🔎" FontSize="70" HorizontalTextAlignment="Center"/>
+                    <Label Text="Eşleşen ilaç bulunamadı." TextColor="#1E293B" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                    <Button Text="Filtreyi Temizle" Clicked="OnRefreshClicked" BackgroundColor="#0052D4" CornerRadius="10" Margin="0,15,0,0"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="15,18" Margin="5">
+                        <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="12">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+
+                                <FlexLayout Direction="Row" Wrap="Wrap" AlignItems="Center" JustifyContent="Start">
+                                    <Label Text="{Binding Ad}" FontAttributes="Bold" TextColor="#1E293B" FontSize="16" LineHeight="1.2" Margin="0,0,8,4"/>
+
+                                    <Border StrokeShape="RoundRectangle 6" StrokeThickness="0" BackgroundColor="#FEE2E2" Padding="8,4" Margin="0,0,0,4" IsVisible="{Binding ReceteliMi}" VerticalOptions="Center">
+                                        <Label Text="Reçeteli" TextColor="#991B1B" FontSize="11" FontAttributes="Bold" VerticalOptions="Center" HorizontalOptions="Center"/>
+                                    </Border>
+                                </FlexLayout>
+
+                                <Label Text="{Binding Kategori}" FontSize="13" TextColor="#475569" LineBreakMode="WordWrap" LineHeight="1.2"/>
+                                <Label Text="{Binding Barkod, StringFormat='Barkod: {0}'}" FontSize="11" TextColor="#94A3B8" LineHeight="1.1"/>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="End" Spacing="6" Margin="5,0">
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="1" Stroke="#DBEAFE" BackgroundColor="#EFF6FF" Padding="10,6">
+                                    <Label Text="{Binding StokAdedi, StringFormat='{0} Adet'}" TextColor="#1E40AF" FontAttributes="Bold" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                <Label Text="{Binding Fiyat, StringFormat='₺{0:N2}'}" HorizontalOptions="End" FontAttributes="Bold" FontSize="12" TextColor="#334155"/>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="2" 
+                                    Text="✏️" 
+                                    FontSize="15" 
+                                    BackgroundColor="#E0F2FE" 
+                                    TextColor="#0369A1" 
+                                    HeightRequest="40" 
+                                    WidthRequest="40" 
+                                    CornerRadius="20" 
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Center"
+                                    Padding="0"
+                                    CommandParameter="{Binding .}" 
+                                    Clicked="OnEditMedicineClicked"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

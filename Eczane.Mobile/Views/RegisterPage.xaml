@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Eczane.Mobile.Views.RegisterPage"
+             Title="Yeni Kayıt"
+             BackgroundColor="#F4F7FC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
+
+            <Label Text="PharmaStock'a Katılın" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#1E293B" Margin="0,0,0,20"/>
+
+            <Border StrokeShape="RoundRectangle 15" Padding="25" BackgroundColor="White" StrokeThickness="0">
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Kullanıcı Adı -->
+                    <Label Text="KULLANICI ADI" FontSize="11" FontAttributes="Bold" TextColor="#94A3B8" />
+                    <Entry x:Name="RegUsernameEntry" Placeholder="Kullanıcı adınızı belirleyin" BackgroundColor="#F8FAFC" />
+
+                    <!-- Şifre -->
+                    <Label Text="ŞİFRE" FontSize="11" FontAttributes="Bold" TextColor="#94A3B8" />
+                    <Entry x:Name="RegPasswordEntry" Placeholder="Şifrenizi belirleyin" IsPassword="True" BackgroundColor="#F8FAFC" />
+
+                    <!-- Şifre Tekrar -->
+                    <Label Text="ŞİFRE TEKRAR" FontSize="11" FontAttributes="Bold" TextColor="#94A3B8" />
+                    <Entry x:Name="RegPasswordConfirmEntry" Placeholder="Şifrenizi tekrar girin" IsPassword="True" BackgroundColor="#F8FAFC" />
+
+                    <!-- ROL SEÇİMİ -->
+                    <Label Text="GÖREVİNİZ (ROL)" FontSize="11" FontAttributes="Bold" TextColor="#94A3B8" />
+                    <Picker x:Name="RolePicker" 
+                            Title="Rol Seçiniz" 
+                            BackgroundColor="#F8FAFC" 
+                            SelectedIndexChanged="OnRoleSelected">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Admin (Eczacı)</x:String>
+                                <x:String>User (Kalfa)</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <!-- ECZANE ADI (Görünürlük Kontrolü) -->
+                    <Label x:Name="EczaneLabel" 
+                           Text="ECZANE ADI" 
+                           IsVisible="False" 
+                           FontSize="11" 
+                           FontAttributes="Bold" 
+                           TextColor="#94A3B8" />
+
+                    <Entry x:Name="EczaneNameEntry" 
+                           IsVisible="False" 
+                           Placeholder="Eczanenizin adını girin" 
+                           BackgroundColor="#F8FAFC" />
+
+                    <!-- Kayıt Butonu -->
+                    <Button Text="Kayıt Ol" 
+                            Clicked="OnRegisterClicked"
+                            BackgroundColor="#0052D4" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            Margin="0,20,0,0" />
+
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

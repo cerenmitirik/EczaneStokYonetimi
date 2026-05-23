@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Yeni Profil",
+    "Projects": [
+      {
+        "Path": "Eczane.API\\Eczane.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Eczane.Mobile\\Eczane.Mobile.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
